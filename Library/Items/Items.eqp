@@ -1,4 +1,5 @@
 {
+	"file_type": "equipment_list",
 	"version": 5,
 	"rows": [
 		{
@@ -2098,8 +2099,7 @@
 						{
 							"type": "dr_bonus",
 							"locations": [
-								"leg",
-								"torso"
+								"leg"
 							],
 							"specialization": "corrosion",
 							"amount": 12
