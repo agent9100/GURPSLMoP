@@ -1,4 +1,5 @@
 {
+	"file_type": "character",
 	"version": 5,
 	"id": "AJAGnfN2V8M355fF4",
 	"total_points": 150,
@@ -33,16 +34,185 @@
 			"bottom_margin": "0.25 in",
 			"right_margin": "0.25 in"
 		},
-		"block_layout": [
-			"reactions conditional_modifiers",
-			"melee",
-			"ranged",
-			"traits skills",
-			"spells",
-			"equipment",
-			"other_equipment",
-			"notes"
-		],
+		"layout": {
+			"root": {
+				"type": "column",
+				"weight": 1,
+				"children": [
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "block",
+								"key": "portrait",
+								"weight": 1,
+								"square": true
+							},
+							{
+								"type": "column",
+								"weight": 4.3,
+								"children": [
+									{
+										"type": "row",
+										"weight": 1,
+										"children": [
+											{
+												"type": "block",
+												"key": "identity",
+												"weight": 1.6
+											},
+											{
+												"type": "block",
+												"key": "miscellaneous",
+												"weight": 1
+											}
+										]
+									},
+									{
+										"type": "block",
+										"key": "description",
+										"weight": 1
+									}
+								]
+							},
+							{
+								"type": "block",
+								"key": "points",
+								"weight": 1
+							}
+						]
+					},
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "column",
+								"weight": 1.6,
+								"children": [
+									{
+										"type": "row",
+										"weight": 1,
+										"children": [
+											{
+												"type": "column",
+												"weight": 1,
+												"children": [
+													{
+														"type": "block",
+														"key": "primary_attributes",
+														"weight": 1
+													},
+													{
+														"type": "block",
+														"key": "damage",
+														"weight": 1
+													}
+												]
+											},
+											{
+												"type": "block",
+												"key": "secondary_attributes",
+												"weight": 1
+											}
+										]
+									},
+									{
+										"type": "block",
+										"key": "point_pools",
+										"weight": 1
+									}
+								]
+							},
+							{
+								"type": "block",
+								"key": "body",
+								"weight": 1.25
+							},
+							{
+								"type": "column",
+								"weight": 1.3,
+								"children": [
+									{
+										"type": "block",
+										"key": "encumbrance",
+										"weight": 1
+									},
+									{
+										"type": "block",
+										"key": "lifting",
+										"weight": 1
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "block",
+								"key": "reactions",
+								"weight": 1
+							},
+							{
+								"type": "block",
+								"key": "conditional_modifiers",
+								"weight": 1
+							}
+						]
+					},
+					{
+						"type": "block",
+						"key": "melee",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "ranged",
+						"weight": 1
+					},
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "block",
+								"key": "traits",
+								"weight": 1
+							},
+							{
+								"type": "block",
+								"key": "skills",
+								"weight": 1
+							}
+						]
+					},
+					{
+						"type": "block",
+						"key": "spells",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "equipment",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "other_equipment",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "notes",
+						"weight": 1
+					}
+				]
+			}
+		},
 		"attributes": [
 			{
 				"id": "st",
@@ -116,7 +286,7 @@
 			{
 				"id": "taste_smell",
 				"type": "integer",
-				"name": "Taste \u0026 Smell",
+				"name": "Taste & Smell",
 				"base": "$per",
 				"cost_per_point": 2
 			},
@@ -150,8 +320,30 @@
 				"cost_per_point": 3,
 				"thresholds": [
 					{
+						"id": "l8y7dbmb293OOaSqc",
 						"state": "Unconscious",
 						"value": "-$fp",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"limitation": "lifting_only",
+								"attribute": "st",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge",
@@ -159,9 +351,31 @@
 						]
 					},
 					{
+						"id": "lwhxSrlR2xBxifYvW",
 						"state": "Collapse",
 						"value": "0",
 						"explanation": "Roll vs. Will to do anything besides talk or rest; failure causes unconsciousness\nEach FP you lose below 0 also causes 1 HP of injury\nMove, Dodge and ST are halved (B426)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"limitation": "lifting_only",
+								"attribute": "st",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge",
@@ -169,9 +383,31 @@
 						]
 					},
 					{
+						"id": "leig9NobhIu2p5qor",
 						"state": "Tired",
 						"value": "Math.ceil($fp / 3) - 1",
 						"explanation": "Move, Dodge and ST are halved (B426)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"limitation": "lifting_only",
+								"attribute": "st",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge",
@@ -179,10 +415,12 @@
 						]
 					},
 					{
+						"id": "lFJVJvlWZwny6JdO5",
 						"state": "Tiring",
 						"value": "$fp - 1"
 					},
 					{
+						"id": "lAg1Dqqj9LowUXfF1",
 						"state": "Rested",
 						"value": "$fp"
 					}
@@ -198,72 +436,179 @@
 				"cost_adj_percent_per_sm": 10,
 				"thresholds": [
 					{
+						"id": "lLKBehnoxN7oUT6Kw",
 						"state": "Dead",
 						"value": "Math.round(-$hp * 5)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lT7PAlKIpSfx6ziKo",
 						"state": "Dying #4",
 						"value": "Math.round(-$hp * 4)",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-4 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lppBINuX9F1InezHO",
 						"state": "Dying #3",
 						"value": "Math.round(-$hp * 3)",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-3 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lebkHrT3HPPEYUPOU",
 						"state": "Dying #2",
 						"value": "Math.round(-$hp * 2)",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-2 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lpthRUslyceEMmDWk",
 						"state": "Dying #1",
 						"value": "-$hp",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-1 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lPrgs0sxSG7ctehXa",
 						"state": "Collapse",
 						"value": "0",
 						"explanation": "Roll vs. HT every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lQskuVQqukd_OH0h7",
 						"state": "Reeling",
 						"value": "Math.ceil($hp / 3) - 1",
 						"explanation": "Move and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lr3HZPIn3NvVMDcF_",
 						"state": "Wounded",
 						"value": "$hp - 1"
 					},
 					{
+						"id": "ltpCmW1wNE7zDK228",
 						"state": "Healthy",
 						"value": "$hp"
 					}
@@ -464,7 +809,9 @@
 		"modifiers_display": "inline",
 		"notes_display": "inline",
 		"skill_level_adj_display": "tooltip",
-		"show_spell_adj": true
+		"show_spell_adj": true,
+		"buy_percent": 100,
+		"sell_percent": 50
 	},
 	"attributes": [
 		{
@@ -472,6 +819,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 0
 			}
 		},
@@ -480,6 +828,7 @@
 			"adj": 2,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 40
 			}
 		},
@@ -488,6 +837,7 @@
 			"adj": 2,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 40
 			}
 		},
@@ -496,6 +846,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -504,6 +855,7 @@
 			"adj": 1,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 5
 			}
 		},
@@ -512,6 +864,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 19,
+				"current": 19,
 				"points": 0
 			}
 		},
@@ -520,6 +873,7 @@
 			"adj": 1,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 5
 			}
 		},
@@ -528,6 +882,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 0
 			}
 		},
@@ -536,6 +891,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 0
 			}
 		},
@@ -544,6 +900,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 0
 			}
 		},
@@ -552,6 +909,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 13,
+				"current": 13,
 				"points": 0
 			}
 		},
@@ -560,6 +918,7 @@
 			"adj": 0.5,
 			"calc": {
 				"value": 6.5,
+				"current": 6.5,
 				"points": 10
 			}
 		},
@@ -568,25 +927,26 @@
 			"adj": 0,
 			"calc": {
 				"value": 6,
+				"current": 6,
 				"points": 0
 			}
 		},
 		{
 			"attr_id": "fp",
-			"adj": 0,
+			"adj": 4,
 			"calc": {
-				"value": 12,
-				"current": 12,
-				"points": 0
+				"value": 16,
+				"current": 16,
+				"points": 12
 			}
 		},
 		{
 			"attr_id": "hp",
-			"adj": 0,
+			"adj": 4,
 			"calc": {
-				"value": 13,
-				"current": 13,
-				"points": 0
+				"value": 17,
+				"current": 17,
+				"points": 8
 			}
 		}
 	],
@@ -646,6 +1006,7 @@
 					"levels": 3,
 					"calc": {
 						"points": 30,
+						"level": 3,
 						"current_level": 3
 					}
 				},
@@ -676,6 +1037,7 @@
 					"levels": 2,
 					"calc": {
 						"points": 20,
+						"level": 2,
 						"current_level": 2
 					}
 				},
@@ -722,6 +1084,7 @@
 					"levels": 2,
 					"calc": {
 						"points": 10,
+						"level": 2,
 						"current_level": 2
 					}
 				},
@@ -765,6 +1128,7 @@
 					"levels": 4,
 					"calc": {
 						"points": 8,
+						"level": 4,
 						"current_level": 4
 					}
 				}
@@ -854,6 +1218,7 @@
 			"levels": 1,
 			"calc": {
 				"points": 50,
+				"level": 1,
 				"current_level": 1
 			}
 		},
@@ -1165,12 +1530,21 @@
 					"defaults": [
 						{
 							"type": "skill",
-							"name": "Innate Attack",
-							"specialization": "@Attack Type@"
+							"name": {
+								"compare": "is",
+								"qualifier": "Innate Attack"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "@Attack Type@"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Innate Attack",
+							"name": {
+								"compare": "is",
+								"qualifier": "Innate Attack"
+							},
 							"modifier": -2
 						},
 						{
@@ -1188,6 +1562,7 @@
 			"levels": 1,
 			"calc": {
 				"points": 45,
+				"level": 1,
 				"current_level": 1
 			}
 		},
@@ -1322,6 +1697,7 @@
 			"levels": 2,
 			"calc": {
 				"points": 25,
+				"level": 2,
 				"current_level": 2
 			}
 		},
@@ -1449,6 +1825,7 @@
 			"levels": 3,
 			"calc": {
 				"points": 6,
+				"level": 3,
 				"current_level": 3
 			}
 		},
@@ -1493,7 +1870,10 @@
 							"reference": "B87",
 							"local_notes": "@One class: Mammals, Birds, etc.@",
 							"cost_adj": "-50%",
-							"disabled": true
+							"disabled": true,
+							"calc": {
+								"resolved_notes": "@One class@"
+							}
 						},
 						{
 							"id": "mXKSZdRCLTNJC8AOU",
@@ -1501,7 +1881,10 @@
 							"reference": "B87",
 							"local_notes": "@One family: Felines, Parrots, etc.@",
 							"cost_adj": "-60%",
-							"disabled": true
+							"disabled": true,
+							"calc": {
+								"resolved_notes": "@One family@"
+							}
 						},
 						{
 							"id": "mF7l0aCJiQUhLDlDC",
@@ -1575,6 +1958,7 @@
 			"levels": 1,
 			"calc": {
 				"points": 5,
+				"level": 1,
 				"current_level": 1
 			}
 		},
@@ -1705,7 +2089,10 @@
 						},
 						{
 							"type": "skill",
-							"name": "Brawling"
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
 						}
 					],
 					"calc": {
@@ -1730,15 +2117,24 @@
 						},
 						{
 							"type": "skill",
-							"name": "Boxing"
+							"name": {
+								"compare": "is",
+								"qualifier": "Boxing"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Brawling"
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Karate"
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							}
 						}
 					],
 					"calc": {
@@ -1763,16 +2159,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Brawling",
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							},
 							"modifier": -2
 						},
 						{
 							"type": "skill",
-							"name": "Kicking"
+							"name": {
+								"compare": "is",
+								"qualifier": "Kicking"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Karate",
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							},
 							"modifier": -2
 						}
 					],
@@ -2141,7 +2546,10 @@
 				},
 				{
 					"type": "skill",
-					"name": "Innate Attack",
+					"name": {
+						"compare": "is",
+						"qualifier": "Innate Attack"
+					},
 					"modifier": -2
 				}
 			],
@@ -2181,17 +2589,26 @@
 				},
 				{
 					"type": "skill",
-					"name": "Chemistry",
+					"name": {
+						"compare": "is",
+						"qualifier": "Chemistry"
+					},
 					"modifier": -5
 				},
 				{
 					"type": "skill",
-					"name": "Pharmacy",
+					"name": {
+						"compare": "is",
+						"qualifier": "Pharmacy"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Physician",
+					"name": {
+						"compare": "is",
+						"qualifier": "Physician"
+					},
 					"modifier": -3
 				}
 			],
@@ -2231,22 +2648,34 @@
 				},
 				{
 					"type": "skill",
-					"name": "Broadsword",
+					"name": {
+						"compare": "is",
+						"qualifier": "Broadsword"
+					},
 					"modifier": -4
 				},
 				{
 					"type": "skill",
-					"name": "Main-Gauche",
+					"name": {
+						"compare": "is",
+						"qualifier": "Main-Gauche"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Saber",
+					"name": {
+						"compare": "is",
+						"qualifier": "Saber"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Smallsword",
+					"name": {
+						"compare": "is",
+						"qualifier": "Smallsword"
+					},
 					"modifier": -3
 				}
 			],
@@ -2363,55 +2792,106 @@
 				},
 				{
 					"type": "skill",
-					"name": "Naturalist",
+					"name": {
+						"compare": "is",
+						"qualifier": "Naturalist"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Arctic",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Arctic"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Desert",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Desert"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Island/Beach",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Island/Beach"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Jungle",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Jungle"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Mountain",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Mountain"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Plains",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Plains"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Swamplands",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Swamplands"
+					},
 					"modifier": -3
 				},
 				{
 					"type": "skill",
-					"name": "Survival",
-					"specialization": "Woodlands",
+					"name": {
+						"compare": "is",
+						"qualifier": "Survival"
+					},
+					"specialization": {
+						"compare": "is",
+						"qualifier": "Woodlands"
+					},
 					"modifier": -3
 				}
 			],
@@ -2464,126 +2944,6 @@
 	],
 	"spells": [
 		{
-			"id": "p2Rb6zvuCK5GZZWly",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "p03sy00PGKLo6Ztl7"
-			},
-			"name": "Apportation",
-			"reference": "M142",
-			"tags": [
-				"Movement"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Movement"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Regular",
-			"resist": "Will",
-			"casting_cost": "Varies",
-			"casting_time": "1 sec",
-			"duration": "1 min",
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "prereq_list",
-						"all": false,
-						"prereqs": [
-							{
-								"type": "trait_prereq",
-								"has": true,
-								"name": {
-									"compare": "is",
-									"qualifier": "magery"
-								},
-								"level": {
-									"compare": "at_least",
-									"qualifier": 1
-								},
-								"notes": {
-									"compare": "does_not_contain",
-									"qualifier": "one college"
-								}
-							},
-							{
-								"type": "trait_prereq",
-								"has": true,
-								"name": {
-									"compare": "is",
-									"qualifier": "magery"
-								},
-								"level": {
-									"compare": "at_least",
-									"qualifier": 1
-								},
-								"notes": {
-									"compare": "contains",
-									"qualifier": "one college (movement)"
-								}
-							}
-						]
-					}
-				]
-			},
-			"points": 1,
-			"calc": {
-				"level": 12,
-				"rsl": "IQ+0"
-			}
-		},
-		{
-			"id": "psYat1qxMSWcA_20i",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pz-a8eHkuICvI8BLo"
-			},
-			"name": "Armor",
-			"reference": "M167",
-			"tags": [
-				"Protection \u0026 Warning"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Protection \u0026 Warning"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Regular",
-			"casting_cost": "2 per DR",
-			"maintenance_cost": "Half",
-			"casting_time": "1 sec",
-			"duration": "1 min",
-			"prereq_count": 1,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "shield"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					}
-				]
-			},
-			"points": 1,
-			"calc": {
-				"level": 12,
-				"rsl": "IQ+0"
-			}
-		},
-		{
 			"id": "PZxQKAtiWgKQYYLQl",
 			"name": "Chud Spells",
 			"children": [
@@ -2597,11 +2957,11 @@
 					"name": "Blur",
 					"reference": "M113",
 					"tags": [
-						"Light \u0026 Darkness"
+						"Light & Darkness"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Light \u0026 Darkness"
+						"Light & Darkness"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Regular",
@@ -3113,8 +3473,14 @@
 								},
 								{
 									"type": "skill",
-									"name": "Innate Attack",
-									"specialization": "Projectile"
+									"name": {
+										"compare": "is",
+										"qualifier": "Innate Attack"
+									},
+									"specialization": {
+										"compare": "is",
+										"qualifier": "Projectile"
+									}
 								}
 							],
 							"calc": {
@@ -3139,11 +3505,11 @@
 					"name": "Light",
 					"reference": "M110",
 					"tags": [
-						"Light \u0026 Darkness"
+						"Light & Darkness"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Light \u0026 Darkness"
+						"Light & Darkness"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Regular",
@@ -3167,11 +3533,11 @@
 					"name": "Light",
 					"reference": "M110",
 					"tags": [
-						"Light \u0026 Darkness"
+						"Light & Darkness"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Light \u0026 Darkness"
+						"Light & Darkness"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Regular",
@@ -3437,11 +3803,11 @@
 					"name": "Sense Emotion",
 					"reference": "M45",
 					"tags": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Regular",
@@ -3485,11 +3851,11 @@
 					"name": "Sense Foes",
 					"reference": "M44",
 					"tags": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Info/Area",
@@ -3602,27 +3968,188 @@
 			]
 		},
 		{
-			"id": "pNOOj7tkk0PMShVf9",
+			"id": "P7rXbF-vT5G1d4oq0",
+			"name": "Spider Staff",
+			"children": [
+				{
+					"id": "p6a3cQaDi1g1t2CaX",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "pp9lQfEl6gkqrBSCC"
+					},
+					"name": "Climbing",
+					"reference": "M35",
+					"tags": [
+						"Body Control"
+					],
+					"difficulty": "iq/h",
+					"college": [
+						"Body Control"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Regular",
+					"casting_cost": "1-3",
+					"maintenance_cost": "Same",
+					"casting_time": "1 sec",
+					"duration": "1 min",
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "equipped_equipment",
+								"name": {
+									"compare": "is",
+									"qualifier": "Spider Staff"
+								}
+							}
+						]
+					},
+					"points": 12,
+					"calc": {
+						"level": 16,
+						"rsl": "IQ+4"
+					}
+				},
+				{
+					"id": "pER7PSrF6ZWi2q-w1",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "p4RNIOfhPR6CKIZ8l"
+					},
+					"name": "Glue",
+					"reference": "M142",
+					"tags": [
+						"Movement"
+					],
+					"difficulty": "iq/h",
+					"college": [
+						"Movement"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Area",
+					"casting_cost": "3",
+					"maintenance_cost": "Same",
+					"casting_time": "1 sec",
+					"duration": "10 min",
+					"prereq_count": 1,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "equipped_equipment",
+								"name": {
+									"compare": "is",
+									"qualifier": "Spider Staff"
+								}
+							}
+						]
+					},
+					"points": 12,
+					"calc": {
+						"level": 16,
+						"rsl": "IQ+4"
+					}
+				}
+			]
+		},
+		{
+			"id": "p2Rb6zvuCK5GZZWly",
 			"source": {
 				"library": "richardwilkes/gcs_master_library",
 				"path": "Magic/Magic Spells.spl",
-				"id": "pCEEU_ipOrJTqolKV"
+				"id": "p03sy00PGKLo6Ztl7"
 			},
-			"name": "Continual Light",
-			"reference": "M110",
+			"name": "Apportation",
+			"reference": "M142",
 			"tags": [
-				"Light \u0026 Darkness"
+				"Movement"
 			],
 			"difficulty": "iq/h",
 			"college": [
-				"Light \u0026 Darkness"
+				"Movement"
 			],
 			"power_source": "Arcane",
 			"spell_class": "Regular",
-			"casting_cost": "2 moon, 4 torch, 6 day",
-			"maintenance_cost": "-",
+			"resist": "Will",
+			"casting_cost": "Varies",
 			"casting_time": "1 sec",
-			"duration": "2d days",
+			"duration": "1 min",
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "prereq_list",
+						"all": false,
+						"prereqs": [
+							{
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 1
+								},
+								"notes": {
+									"compare": "does_not_contain",
+									"qualifier": "one college"
+								}
+							},
+							{
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 1
+								},
+								"notes": {
+									"compare": "contains",
+									"qualifier": "one college (movement)"
+								}
+							}
+						]
+					}
+				]
+			},
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "psYat1qxMSWcA_20i",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pz-a8eHkuICvI8BLo"
+			},
+			"name": "Armor",
+			"reference": "M167",
+			"tags": [
+				"Protection & Warning"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Protection & Warning"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Regular",
+			"casting_cost": "2 per DR",
+			"maintenance_cost": "Half",
+			"casting_time": "1 sec",
+			"duration": "1 min",
 			"prereq_count": 1,
 			"prereqs": {
 				"type": "prereq_list",
@@ -3634,7 +4161,7 @@
 						"has": true,
 						"qualifier": {
 							"compare": "is",
-							"qualifier": "light"
+							"qualifier": "shield"
 						},
 						"quantity": {
 							"compare": "at_least",
@@ -3643,106 +4170,10 @@
 					}
 				]
 			},
-			"points": 8,
+			"points": 1,
 			"calc": {
-				"level": 15,
-				"rsl": "IQ+3"
-			}
-		},
-		{
-			"id": "p7-jSycJXHkLrLBUx",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pKGJZVJ7s4fbG8j-k"
-			},
-			"name": "Darkness",
-			"reference": "M111",
-			"tags": [
-				"Light \u0026 Darkness"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Light \u0026 Darkness"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Area",
-			"casting_cost": "2",
-			"maintenance_cost": "1",
-			"casting_time": "1 sec",
-			"duration": "1 min",
-			"prereq_count": 2,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "continual light"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					}
-				]
-			},
-			"points": 8,
-			"calc": {
-				"level": 15,
-				"rsl": "IQ+3"
-			}
-		},
-		{
-			"id": "pzf0w1BzVEJVF_cde",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pVN4sxGbV5XENcxGe"
-			},
-			"name": "Glow",
-			"reference": "M112",
-			"tags": [
-				"Light \u0026 Darkness"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Light \u0026 Darkness"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Area",
-			"casting_cost": "Varies",
-			"maintenance_cost": "-",
-			"casting_time": "Varies",
-			"duration": "2d days",
-			"prereq_count": 2,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "continual light"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					}
-				]
-			},
-			"points": 8,
-			"calc": {
-				"level": 15,
-				"rsl": "IQ+3"
+				"level": 12,
+				"rsl": "IQ+0"
 			}
 		},
 		{
@@ -3817,8 +4248,14 @@
 						},
 						{
 							"type": "skill",
-							"name": "Innate Attack",
-							"specialization": "Projectile"
+							"name": {
+								"compare": "is",
+								"qualifier": "Innate Attack"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Projectile"
+							}
 						}
 					],
 					"calc": {
@@ -3843,11 +4280,11 @@
 			"name": "Invisibility",
 			"reference": "M114",
 			"tags": [
-				"Light \u0026 Darkness"
+				"Light & Darkness"
 			],
 			"difficulty": "iq/h",
 			"college": [
-				"Light \u0026 Darkness"
+				"Light & Darkness"
 			],
 			"power_source": "Arcane",
 			"spell_class": "Regular",
@@ -3866,7 +4303,7 @@
 						"has": true,
 						"qualifier": {
 							"compare": "contains",
-							"qualifier": "Light \u0026 Darkness"
+							"qualifier": "Light & Darkness"
 						},
 						"quantity": {
 							"compare": "at_least",
@@ -4009,8 +4446,14 @@
 						},
 						{
 							"type": "skill",
-							"name": "Innate Attack",
-							"specialization": "Projectile"
+							"name": {
+								"compare": "is",
+								"qualifier": "Innate Attack"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Projectile"
+							}
 						}
 					],
 					"calc": {
@@ -4022,7 +4465,8 @@
 			"points": 1,
 			"calc": {
 				"level": 12,
-				"rsl": "IQ+0"
+				"rsl": "IQ+0",
+				"unsatisfied_reason": "Prerequisites have not been met:\n- Knows at least 6 spells whose college contains \"Air\""
 			}
 		},
 		{
@@ -4035,11 +4479,11 @@
 			"name": "Shield",
 			"reference": "M167",
 			"tags": [
-				"Protection \u0026 Warning"
+				"Protection & Warning"
 			],
 			"difficulty": "iq/h",
 			"college": [
-				"Protection \u0026 Warning"
+				"Protection & Warning"
 			],
 			"power_source": "Arcane",
 			"spell_class": "Regular",
@@ -4080,7 +4524,7 @@
 						},
 						"notes": {
 							"compare": "contains",
-							"qualifier": "one college (protection \u0026 warning)"
+							"qualifier": "one college (protection & warning)"
 						}
 					}
 				]
@@ -4153,15 +4597,24 @@
 						},
 						{
 							"type": "skill",
-							"name": "Brawling"
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Boxing"
+							"name": {
+								"compare": "is",
+								"qualifier": "Boxing"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Karate"
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							}
 						}
 					],
 					"calc": {
@@ -4176,95 +4629,6 @@
 				"level": 12,
 				"rsl": "IQ+0"
 			}
-		},
-		{
-			"id": "P7rXbF-vT5G1d4oq0",
-			"name": "Spider Staff",
-			"children": [
-				{
-					"id": "p6a3cQaDi1g1t2CaX",
-					"source": {
-						"library": "richardwilkes/gcs_master_library",
-						"path": "Magic/Magic Spells.spl",
-						"id": "pp9lQfEl6gkqrBSCC"
-					},
-					"name": "Climbing",
-					"reference": "M35",
-					"tags": [
-						"Body Control"
-					],
-					"difficulty": "iq/h",
-					"college": [
-						"Body Control"
-					],
-					"power_source": "Arcane",
-					"spell_class": "Regular",
-					"casting_cost": "1-3",
-					"maintenance_cost": "Same",
-					"casting_time": "1 sec",
-					"duration": "1 min",
-					"prereqs": {
-						"type": "prereq_list",
-						"all": true,
-						"prereqs": [
-							{
-								"type": "equipped_equipment",
-								"name": {
-									"compare": "is",
-									"qualifier": "Spider Staff"
-								}
-							}
-						]
-					},
-					"points": 12,
-					"calc": {
-						"level": 16,
-						"rsl": "IQ+4"
-					}
-				},
-				{
-					"id": "pER7PSrF6ZWi2q-w1",
-					"source": {
-						"library": "richardwilkes/gcs_master_library",
-						"path": "Magic/Magic Spells.spl",
-						"id": "p4RNIOfhPR6CKIZ8l"
-					},
-					"name": "Glue",
-					"reference": "M142",
-					"tags": [
-						"Movement"
-					],
-					"difficulty": "iq/h",
-					"college": [
-						"Movement"
-					],
-					"power_source": "Arcane",
-					"spell_class": "Area",
-					"casting_cost": "3",
-					"maintenance_cost": "Same",
-					"casting_time": "1 sec",
-					"duration": "10 min",
-					"prereq_count": 1,
-					"prereqs": {
-						"type": "prereq_list",
-						"all": true,
-						"prereqs": [
-							{
-								"type": "equipped_equipment",
-								"name": {
-									"compare": "is",
-									"qualifier": "Spider Staff"
-								}
-							}
-						]
-					},
-					"points": 12,
-					"calc": {
-						"level": 16,
-						"rsl": "IQ+4"
-					}
-				}
-			]
 		},
 		{
 			"id": "plB-c6dOfaUzm5sFc",
@@ -4327,6 +4691,150 @@
 				"level": 12,
 				"rsl": "IQ+0"
 			}
+		},
+		{
+			"id": "pNOOj7tkk0PMShVf9",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pCEEU_ipOrJTqolKV"
+			},
+			"name": "Continual Light",
+			"reference": "M110",
+			"tags": [
+				"Light & Darkness"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Light & Darkness"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Regular",
+			"casting_cost": "2 moon, 4 torch, 6 day",
+			"maintenance_cost": "-",
+			"casting_time": "1 sec",
+			"duration": "2d days",
+			"prereq_count": 1,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "light"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"points": 8,
+			"calc": {
+				"level": 15,
+				"rsl": "IQ+3"
+			}
+		},
+		{
+			"id": "p7-jSycJXHkLrLBUx",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pKGJZVJ7s4fbG8j-k"
+			},
+			"name": "Darkness",
+			"reference": "M111",
+			"tags": [
+				"Light & Darkness"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Light & Darkness"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Area",
+			"casting_cost": "2",
+			"maintenance_cost": "1",
+			"casting_time": "1 sec",
+			"duration": "1 min",
+			"prereq_count": 2,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "continual light"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"points": 8,
+			"calc": {
+				"level": 15,
+				"rsl": "IQ+3"
+			}
+		},
+		{
+			"id": "pzf0w1BzVEJVF_cde",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pVN4sxGbV5XENcxGe"
+			},
+			"name": "Glow",
+			"reference": "M112",
+			"tags": [
+				"Light & Darkness"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Light & Darkness"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Area",
+			"casting_cost": "Varies",
+			"maintenance_cost": "-",
+			"casting_time": "Varies",
+			"duration": "2d days",
+			"prereq_count": 2,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "continual light"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"points": 8,
+			"calc": {
+				"level": 15,
+				"rsl": "IQ+3"
+			}
 		}
 	],
 	"equipment": [
@@ -4365,16 +4873,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Staff"
+							"name": {
+								"compare": "is",
+								"qualifier": "Staff"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Polearm",
+							"name": {
+								"compare": "is",
+								"qualifier": "Polearm"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Spear",
+							"name": {
+								"compare": "is",
+								"qualifier": "Spear"
+							},
 							"modifier": -2
 						}
 					],
@@ -4403,16 +4920,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Staff"
+							"name": {
+								"compare": "is",
+								"qualifier": "Staff"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Polearm",
+							"name": {
+								"compare": "is",
+								"qualifier": "Polearm"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Spear",
+							"name": {
+								"compare": "is",
+								"qualifier": "Spear"
+							},
 							"modifier": -2
 						}
 					],
@@ -4533,31 +5059,49 @@
 						},
 						{
 							"type": "skill",
-							"name": "Rapier"
+							"name": {
+								"compare": "is",
+								"qualifier": "Rapier"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Broadsword",
+							"name": {
+								"compare": "is",
+								"qualifier": "Broadsword"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Main-Gauche",
+							"name": {
+								"compare": "is",
+								"qualifier": "Main-Gauche"
+							},
 							"modifier": -3
 						},
 						{
 							"type": "skill",
-							"name": "Saber",
+							"name": {
+								"compare": "is",
+								"qualifier": "Saber"
+							},
 							"modifier": -3
 						},
 						{
 							"type": "skill",
-							"name": "Smallsword",
+							"name": {
+								"compare": "is",
+								"qualifier": "Smallsword"
+							},
 							"modifier": -3
 						},
 						{
 							"type": "skill",
-							"name": "Sword!"
+							"name": {
+								"compare": "is",
+								"qualifier": "Sword!"
+							}
 						}
 					],
 					"calc": {
@@ -4635,7 +5179,8 @@
 					"damage": {
 						"type": "imp",
 						"st": "thr",
-						"base": "2"
+						"base": "2",
+						"armor_divisor": 2
 					},
 					"strength": "7",
 					"accuracy": "1",
@@ -4650,12 +5195,15 @@
 						},
 						{
 							"type": "skill",
-							"name": "Crossbow"
+							"name": {
+								"compare": "is",
+								"qualifier": "Crossbow"
+							}
 						}
 					],
 					"calc": {
 						"level": 13,
-						"damage": "1d-1 imp",
+						"damage": "1d-1(2) imp",
 						"range": "105/140"
 					}
 				}
@@ -4773,7 +5321,7 @@
 		}
 	],
 	"created_date": "2026-02-27T18:42:54Z",
-	"modified_date": "2026-03-27T15:19:52Z",
+	"modified_date": "2026-12-03T21:50:36Z",
 	"calc": {
 		"swing": "2d-1",
 		"thrust": "1d",

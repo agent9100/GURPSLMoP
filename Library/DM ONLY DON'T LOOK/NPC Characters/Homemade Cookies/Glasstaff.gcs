@@ -1,4 +1,5 @@
 {
+	"file_type": "character",
 	"version": 5,
 	"id": "AaIceyyV-Tu0yLiqr",
 	"total_points": 150,
@@ -33,16 +34,185 @@
 			"bottom_margin": "0.25 in",
 			"right_margin": "0.25 in"
 		},
-		"block_layout": [
-			"reactions conditional_modifiers",
-			"melee",
-			"ranged",
-			"traits skills",
-			"spells",
-			"equipment",
-			"other_equipment",
-			"notes"
-		],
+		"layout": {
+			"root": {
+				"type": "column",
+				"weight": 1,
+				"children": [
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "block",
+								"key": "portrait",
+								"weight": 1,
+								"square": true
+							},
+							{
+								"type": "column",
+								"weight": 4.3,
+								"children": [
+									{
+										"type": "row",
+										"weight": 1,
+										"children": [
+											{
+												"type": "block",
+												"key": "identity",
+												"weight": 1.6
+											},
+											{
+												"type": "block",
+												"key": "miscellaneous",
+												"weight": 1
+											}
+										]
+									},
+									{
+										"type": "block",
+										"key": "description",
+										"weight": 1
+									}
+								]
+							},
+							{
+								"type": "block",
+								"key": "points",
+								"weight": 1
+							}
+						]
+					},
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "column",
+								"weight": 1.6,
+								"children": [
+									{
+										"type": "row",
+										"weight": 1,
+										"children": [
+											{
+												"type": "column",
+												"weight": 1,
+												"children": [
+													{
+														"type": "block",
+														"key": "primary_attributes",
+														"weight": 1
+													},
+													{
+														"type": "block",
+														"key": "damage",
+														"weight": 1
+													}
+												]
+											},
+											{
+												"type": "block",
+												"key": "secondary_attributes",
+												"weight": 1
+											}
+										]
+									},
+									{
+										"type": "block",
+										"key": "point_pools",
+										"weight": 1
+									}
+								]
+							},
+							{
+								"type": "block",
+								"key": "body",
+								"weight": 1.25
+							},
+							{
+								"type": "column",
+								"weight": 1.3,
+								"children": [
+									{
+										"type": "block",
+										"key": "encumbrance",
+										"weight": 1
+									},
+									{
+										"type": "block",
+										"key": "lifting",
+										"weight": 1
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "block",
+								"key": "reactions",
+								"weight": 1
+							},
+							{
+								"type": "block",
+								"key": "conditional_modifiers",
+								"weight": 1
+							}
+						]
+					},
+					{
+						"type": "block",
+						"key": "melee",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "ranged",
+						"weight": 1
+					},
+					{
+						"type": "row",
+						"weight": 1,
+						"children": [
+							{
+								"type": "block",
+								"key": "traits",
+								"weight": 1
+							},
+							{
+								"type": "block",
+								"key": "skills",
+								"weight": 1
+							}
+						]
+					},
+					{
+						"type": "block",
+						"key": "spells",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "equipment",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "other_equipment",
+						"weight": 1
+					},
+					{
+						"type": "block",
+						"key": "notes",
+						"weight": 1
+					}
+				]
+			}
+		},
 		"attributes": [
 			{
 				"id": "st",
@@ -116,7 +286,7 @@
 			{
 				"id": "taste_smell",
 				"type": "integer",
-				"name": "Taste \u0026 Smell",
+				"name": "Taste & Smell",
 				"base": "$per",
 				"cost_per_point": 2
 			},
@@ -150,8 +320,30 @@
 				"cost_per_point": 3,
 				"thresholds": [
 					{
+						"id": "loNF_xsLVpjwHK74H",
 						"state": "Unconscious",
 						"value": "-$fp",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"limitation": "lifting_only",
+								"attribute": "st",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge",
@@ -159,9 +351,31 @@
 						]
 					},
 					{
+						"id": "ldBg2tYtVqhmxL8kv",
 						"state": "Collapse",
 						"value": "0",
 						"explanation": "Roll vs. Will to do anything besides talk or rest; failure causes unconsciousness\nEach FP you lose below 0 also causes 1 HP of injury\nMove, Dodge and ST are halved (B426)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"limitation": "lifting_only",
+								"attribute": "st",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge",
@@ -169,9 +383,31 @@
 						]
 					},
 					{
+						"id": "lxFAll3fFvOLe5dFC",
 						"state": "Tired",
 						"value": "Math.ceil($fp / 3) - 1",
 						"explanation": "Move, Dodge and ST are halved (B426)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"limitation": "lifting_only",
+								"attribute": "st",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge",
@@ -179,10 +415,12 @@
 						]
 					},
 					{
+						"id": "l8z3ApwyHycUPfVxb",
 						"state": "Tiring",
 						"value": "$fp - 1"
 					},
 					{
+						"id": "lqzrTJonM5kkvT_XJ",
 						"state": "Rested",
 						"value": "$fp"
 					}
@@ -198,72 +436,179 @@
 				"cost_adj_percent_per_sm": 10,
 				"thresholds": [
 					{
+						"id": "ldG4kyWjLKZn-hmDo",
 						"state": "Dead",
 						"value": "Math.round(-$hp * 5)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lpkV_ggXa8ug2WgAF",
 						"state": "Dying #4",
 						"value": "Math.round(-$hp * 4)",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-4 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "luYUuOg4Rm4JISIxM",
 						"state": "Dying #3",
 						"value": "Math.round(-$hp * 3)",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-3 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "ljjzUVMDKjub-d3NT",
 						"state": "Dying #2",
 						"value": "Math.round(-$hp * 2)",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-2 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "ln9c9Lf1pK7HbCG40",
 						"state": "Dying #1",
 						"value": "-$hp",
 						"explanation": "Roll vs. HT to avoid death\nRoll vs. HT-1 every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lQeOMwtCXvtrZ-gne",
 						"state": "Collapse",
 						"value": "0",
 						"explanation": "Roll vs. HT every second to avoid falling unconscious\nMove and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "lzPG2B2pxouwzWZBt",
 						"state": "Reeling",
 						"value": "Math.ceil($hp / 3) - 1",
 						"explanation": "Move and Dodge are halved (B419)",
+						"features": [
+							{
+								"type": "attribute_bonus",
+								"attribute": "move",
+								"multiply": true,
+								"amount": 0.5
+							},
+							{
+								"type": "attribute_bonus",
+								"attribute": "dodge",
+								"multiply": true,
+								"amount": 0.5
+							}
+						],
 						"ops": [
 							"halve_move",
 							"halve_dodge"
 						]
 					},
 					{
+						"id": "l27BSZM2GujcnnNC-",
 						"state": "Wounded",
 						"value": "$hp - 1"
 					},
 					{
+						"id": "lgrheceJIG7xKvhKq",
 						"state": "Healthy",
 						"value": "$hp"
 					}
@@ -462,7 +807,9 @@
 		"modifiers_display": "inline",
 		"notes_display": "inline",
 		"skill_level_adj_display": "tooltip",
-		"show_spell_adj": true
+		"show_spell_adj": true,
+		"buy_percent": 100,
+		"sell_percent": 50
 	},
 	"attributes": [
 		{
@@ -470,6 +817,7 @@
 			"adj": -1,
 			"calc": {
 				"value": 9,
+				"current": 9,
 				"points": -10
 			}
 		},
@@ -478,6 +826,7 @@
 			"adj": 1,
 			"calc": {
 				"value": 11,
+				"current": 11,
 				"points": 20
 			}
 		},
@@ -486,6 +835,7 @@
 			"adj": 2,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 40
 			}
 		},
@@ -494,6 +844,7 @@
 			"adj": 1,
 			"calc": {
 				"value": 11,
+				"current": 11,
 				"points": 10
 			}
 		},
@@ -502,6 +853,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -510,6 +862,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 14,
+				"current": 14,
 				"points": 0
 			}
 		},
@@ -518,6 +871,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -526,6 +880,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -534,6 +889,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -542,6 +898,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -550,6 +907,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 12,
+				"current": 12,
 				"points": 0
 			}
 		},
@@ -558,6 +916,7 @@
 			"adj": 0,
 			"calc": {
 				"value": 5.5,
+				"current": 5.5,
 				"points": 0
 			}
 		},
@@ -566,25 +925,26 @@
 			"adj": 0,
 			"calc": {
 				"value": 5,
+				"current": 5,
 				"points": 0
 			}
 		},
 		{
 			"attr_id": "fp",
-			"adj": 3,
+			"adj": 7,
 			"calc": {
-				"value": 14,
-				"current": 14,
-				"points": 9
+				"value": 18,
+				"current": 18,
+				"points": 21
 			}
 		},
 		{
 			"attr_id": "hp",
-			"adj": 0,
+			"adj": 3,
 			"calc": {
-				"value": 9,
-				"current": 9,
-				"points": 0
+				"value": 12,
+				"current": 12,
+				"points": 6
 			}
 		}
 	],
@@ -670,6 +1030,7 @@
 			"levels": 1,
 			"calc": {
 				"points": 50,
+				"level": 1,
 				"current_level": 1
 			}
 		},
@@ -770,6 +1131,7 @@
 			"levels": 2,
 			"calc": {
 				"points": 25,
+				"level": 2,
 				"current_level": 2
 			}
 		},
@@ -1105,6 +1467,7 @@
 					"levels": 1,
 					"calc": {
 						"points": 5,
+						"level": 1,
 						"current_level": 1
 					}
 				}
@@ -1561,7 +1924,10 @@
 						},
 						{
 							"type": "skill",
-							"name": "Brawling"
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
 						}
 					],
 					"calc": {
@@ -1586,15 +1952,24 @@
 						},
 						{
 							"type": "skill",
-							"name": "Boxing"
+							"name": {
+								"compare": "is",
+								"qualifier": "Boxing"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Brawling"
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Karate"
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							}
 						}
 					],
 					"calc": {
@@ -1619,16 +1994,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Brawling",
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							},
 							"modifier": -2
 						},
 						{
 							"type": "skill",
-							"name": "Kicking"
+							"name": {
+								"compare": "is",
+								"qualifier": "Kicking"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Karate",
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							},
 							"modifier": -2
 						}
 					],
@@ -1777,7 +2161,10 @@
 				},
 				{
 					"type": "skill",
-					"name": "Innate Attack",
+					"name": {
+						"compare": "is",
+						"qualifier": "Innate Attack"
+					},
 					"modifier": -2
 				}
 			],
@@ -1816,12 +2203,18 @@
 				},
 				{
 					"type": "skill",
-					"name": "Polearm",
+					"name": {
+						"compare": "is",
+						"qualifier": "Polearm"
+					},
 					"modifier": -4
 				},
 				{
 					"type": "skill",
-					"name": "Spear",
+					"name": {
+						"compare": "is",
+						"qualifier": "Spear"
+					},
 					"modifier": -2
 				}
 			],
@@ -1858,7 +2251,10 @@
 				},
 				{
 					"type": "skill",
-					"name": "Acrobatics",
+					"name": {
+						"compare": "is",
+						"qualifier": "Acrobatics"
+					},
 					"modifier": -3
 				}
 			],
@@ -2019,7 +2415,10 @@
 				},
 				{
 					"type": "skill",
-					"name": "Politics",
+					"name": {
+						"compare": "is",
+						"qualifier": "Politics"
+					},
 					"modifier": -6
 				}
 			],
@@ -2165,231 +2564,341 @@
 	],
 	"spells": [
 		{
-			"id": "pett0Sl1fzDe1QTMb",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "p03sy00PGKLo6Ztl7"
-			},
-			"name": "Apportation",
-			"reference": "M142",
-			"tags": [
-				"Movement"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Movement"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Regular",
-			"resist": "Will",
-			"casting_cost": "Varies",
-			"casting_time": "1 sec",
-			"duration": "1 min",
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "prereq_list",
-						"all": false,
-						"prereqs": [
-							{
-								"type": "trait_prereq",
-								"has": true,
-								"name": {
-									"compare": "is",
-									"qualifier": "magery"
-								},
-								"level": {
-									"compare": "at_least",
-									"qualifier": 1
-								},
-								"notes": {
-									"compare": "does_not_contain",
-									"qualifier": "one college"
-								}
-							},
-							{
-								"type": "trait_prereq",
-								"has": true,
-								"name": {
-									"compare": "is",
-									"qualifier": "magery"
-								},
-								"level": {
-									"compare": "at_least",
-									"qualifier": 1
-								},
-								"notes": {
-									"compare": "contains",
-									"qualifier": "one college (movement)"
-								}
-							}
-						]
-					}
-				]
-			},
-			"points": 1,
-			"calc": {
-				"level": 12,
-				"rsl": "IQ+0"
-			}
-		},
-		{
-			"id": "pcCLK6DjS6O6H009j",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pSzV0DNkWX5iPOM_H"
-			},
-			"name": "Blink",
-			"reference": "M148",
-			"tags": [
-				"Gate",
-				"Movement"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Gate",
-				"Movement"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Blocking",
-			"casting_cost": "2",
-			"maintenance_cost": "-",
-			"casting_time": "1 sec",
-			"duration": "Instant",
-			"prereq_count": 5,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "teleport"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					}
-				]
-			},
-			"points": 2,
-			"calc": {
-				"level": 13,
-				"rsl": "IQ+1"
-			}
-		},
-		{
-			"id": "pM-u-Q8OpoKNtL1R6",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pyXk79vBSgSqWGi5i"
-			},
-			"name": "Charm",
-			"reference": "M139",
-			"tags": [
-				"Mind Control"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Mind Control"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Regular",
-			"resist": "Will",
-			"casting_cost": "6",
-			"maintenance_cost": "3",
-			"casting_time": "3 sec",
-			"duration": "1 min",
-			"prereq_count": 8,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "college",
-						"has": true,
-						"qualifier": {
-							"compare": "contains",
-							"qualifier": "Mind Control"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 7
-						}
-					},
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "loyalty"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					},
-					{
-						"type": "prereq_list",
-						"all": false,
-						"prereqs": [
-							{
-								"type": "trait_prereq",
-								"has": true,
-								"name": {
-									"compare": "is",
-									"qualifier": "magery"
-								},
-								"level": {
-									"compare": "at_least",
-									"qualifier": 1
-								},
-								"notes": {
-									"compare": "does_not_contain",
-									"qualifier": "one college"
-								}
-							},
-							{
-								"type": "trait_prereq",
-								"has": true,
-								"name": {
-									"compare": "is",
-									"qualifier": "magery"
-								},
-								"level": {
-									"compare": "at_least",
-									"qualifier": 1
-								},
-								"notes": {
-									"compare": "contains",
-									"qualifier": "one college (mind control)"
-								}
-							}
-						]
-					}
-				]
-			},
-			"points": 1,
-			"calc": {
-				"level": 12,
-				"rsl": "IQ+0"
-			}
-		},
-		{
 			"id": "Pxutl0_xyU6qaQJbB",
 			"name": "Chud Spells",
 			"children": [
+				{
+					"id": "pjycpKNehhexEqakm",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "plPvve9ttCVO7DQz_"
+					},
+					"name": "Flight",
+					"reference": "M145",
+					"tags": [
+						"Movement"
+					],
+					"difficulty": "iq/vh",
+					"college": [
+						"Movement"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Regular",
+					"casting_cost": "5",
+					"maintenance_cost": "3",
+					"casting_time": "2 sec",
+					"duration": "1 min",
+					"prereq_count": 2,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "prereq_list",
+								"all": false,
+								"prereqs": [
+									{
+										"type": "trait_prereq",
+										"has": true,
+										"name": {
+											"compare": "is",
+											"qualifier": "magery"
+										},
+										"level": {
+											"compare": "at_least",
+											"qualifier": 2
+										},
+										"notes": {
+											"compare": "does_not_contain",
+											"qualifier": "one college"
+										}
+									},
+									{
+										"type": "trait_prereq",
+										"has": true,
+										"name": {
+											"compare": "is",
+											"qualifier": "magery"
+										},
+										"level": {
+											"compare": "at_least",
+											"qualifier": 2
+										},
+										"notes": {
+											"compare": "contains",
+											"qualifier": "one college (movement)"
+										}
+									}
+								]
+							},
+							{
+								"type": "spell_prereq",
+								"sub_type": "name",
+								"has": true,
+								"qualifier": {
+									"compare": "is",
+									"qualifier": "levitation"
+								},
+								"quantity": {
+									"compare": "at_least",
+									"qualifier": 1
+								}
+							}
+						]
+					},
+					"points": 1,
+					"calc": {
+						"level": 11,
+						"rsl": "IQ-1"
+					}
+				},
+				{
+					"id": "pEPV4U2FE3kNaOWtm",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "pBT6I3GoA3rF4AoMB"
+					},
+					"name": "Hawk Flight",
+					"reference": "M146",
+					"tags": [
+						"Movement"
+					],
+					"difficulty": "iq/vh",
+					"college": [
+						"Movement"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Regular",
+					"casting_cost": "8",
+					"maintenance_cost": "4",
+					"casting_time": "3 sec",
+					"duration": "1 min",
+					"prereq_count": 3,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "spell_prereq",
+								"sub_type": "name",
+								"has": true,
+								"qualifier": {
+									"compare": "is",
+									"qualifier": "flight"
+								},
+								"quantity": {
+									"compare": "at_least",
+									"qualifier": 1
+								}
+							}
+						]
+					},
+					"points": 1,
+					"calc": {
+						"level": 11,
+						"rsl": "IQ-1"
+					}
+				},
+				{
+					"id": "pl6JQe0csC7BaKipo",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "p1VQXxbWhD8bnPJ7Y"
+					},
+					"name": "Teleport",
+					"reference": "M147",
+					"tags": [
+						"Gate",
+						"Movement"
+					],
+					"difficulty": "iq/vh",
+					"college": [
+						"Gate",
+						"Movement"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Special",
+					"casting_cost": "Varies",
+					"maintenance_cost": "-",
+					"casting_time": "1 sec",
+					"duration": "Instant",
+					"prereq_count": 4,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": false,
+						"prereqs": [
+							{
+								"type": "spell_prereq",
+								"sub_type": "name",
+								"has": true,
+								"qualifier": {
+									"compare": "is",
+									"qualifier": "hawk flight"
+								},
+								"quantity": {
+									"compare": "at_least",
+									"qualifier": 1
+								}
+							},
+							{
+								"type": "prereq_list",
+								"all": true,
+								"prereqs": [
+									{
+										"type": "attribute_prereq",
+										"has": true,
+										"qualifier": {
+											"compare": "at_least",
+											"qualifier": 13
+										},
+										"which": "iq"
+									},
+									{
+										"type": "spell_prereq",
+										"sub_type": "college_count",
+										"has": true,
+										"quantity": {
+											"compare": "at_least",
+											"qualifier": 10
+										}
+									}
+								]
+							}
+						]
+					},
+					"points": 1,
+					"calc": {
+						"level": 11,
+						"rsl": "IQ-1"
+					}
+				},
+				{
+					"id": "pEuI2w7tNdDcBoaEE",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "pKfRVVMyj6NbAFvSW"
+					},
+					"name": "Sound",
+					"reference": "M171",
+					"tags": [
+						"Sound"
+					],
+					"difficulty": "iq/h",
+					"college": [
+						"Sound"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Regular",
+					"casting_cost": "Varies",
+					"maintenance_cost": "1/ min",
+					"casting_time": "1 sec",
+					"duration": "Varies",
+					"points": 1,
+					"calc": {
+						"level": 12,
+						"rsl": "IQ+0"
+					}
+				},
+				{
+					"id": "pJ5004-v2c4DPELgX",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "pbE8cY7mA_XYAdByt"
+					},
+					"name": "Shape Air",
+					"reference": "M24",
+					"tags": [
+						"Air"
+					],
+					"difficulty": "iq/h",
+					"college": [
+						"Air"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Regular",
+					"casting_cost": "1-10",
+					"maintenance_cost": "-",
+					"casting_time": "1 sec",
+					"duration": "1 min",
+					"prereq_count": 2,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "spell_prereq",
+								"sub_type": "name",
+								"has": true,
+								"qualifier": {
+									"compare": "is",
+									"qualifier": "create air"
+								},
+								"quantity": {
+									"compare": "at_least",
+									"qualifier": 1
+								}
+							}
+						]
+					},
+					"points": 1,
+					"calc": {
+						"level": 12,
+						"rsl": "IQ+0"
+					}
+				},
+				{
+					"id": "pML6HbWbjLSFkP8wJ",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "pfZst7qUY-EKtb0Pd"
+					},
+					"name": "Thunderclap",
+					"reference": "M171",
+					"tags": [
+						"Sound"
+					],
+					"difficulty": "iq/h",
+					"college": [
+						"Sound"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Regular",
+					"casting_cost": "2",
+					"maintenance_cost": "-",
+					"casting_time": "1 sec",
+					"duration": "Instant",
+					"prereq_count": 1,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "spell_prereq",
+								"sub_type": "name",
+								"has": true,
+								"qualifier": {
+									"compare": "is",
+									"qualifier": "sound"
+								},
+								"quantity": {
+									"compare": "at_least",
+									"qualifier": 1
+								}
+							}
+						]
+					},
+					"points": 1,
+					"calc": {
+						"level": 12,
+						"rsl": "IQ+0"
+					}
+				},
 				{
 					"id": "p_WzblkIhz4zzFz6h",
 					"source": {
@@ -2663,92 +3172,6 @@
 					}
 				},
 				{
-					"id": "pjycpKNehhexEqakm",
-					"source": {
-						"library": "richardwilkes/gcs_master_library",
-						"path": "Magic/Magic Spells.spl",
-						"id": "plPvve9ttCVO7DQz_"
-					},
-					"name": "Flight",
-					"reference": "M145",
-					"tags": [
-						"Movement"
-					],
-					"difficulty": "iq/vh",
-					"college": [
-						"Movement"
-					],
-					"power_source": "Arcane",
-					"spell_class": "Regular",
-					"casting_cost": "5",
-					"maintenance_cost": "3",
-					"casting_time": "2 sec",
-					"duration": "1 min",
-					"prereq_count": 2,
-					"prereqs": {
-						"type": "prereq_list",
-						"all": true,
-						"prereqs": [
-							{
-								"type": "prereq_list",
-								"all": false,
-								"prereqs": [
-									{
-										"type": "trait_prereq",
-										"has": true,
-										"name": {
-											"compare": "is",
-											"qualifier": "magery"
-										},
-										"level": {
-											"compare": "at_least",
-											"qualifier": 2
-										},
-										"notes": {
-											"compare": "does_not_contain",
-											"qualifier": "one college"
-										}
-									},
-									{
-										"type": "trait_prereq",
-										"has": true,
-										"name": {
-											"compare": "is",
-											"qualifier": "magery"
-										},
-										"level": {
-											"compare": "at_least",
-											"qualifier": 2
-										},
-										"notes": {
-											"compare": "contains",
-											"qualifier": "one college (movement)"
-										}
-									}
-								]
-							},
-							{
-								"type": "spell_prereq",
-								"sub_type": "name",
-								"has": true,
-								"qualifier": {
-									"compare": "is",
-									"qualifier": "levitation"
-								},
-								"quantity": {
-									"compare": "at_least",
-									"qualifier": 1
-								}
-							}
-						]
-					},
-					"points": 1,
-					"calc": {
-						"level": 11,
-						"rsl": "IQ-1"
-					}
-				},
-				{
 					"id": "pv8e42NS96pNnm5O-",
 					"source": {
 						"library": "richardwilkes/gcs_master_library",
@@ -2790,54 +3213,6 @@
 					"calc": {
 						"level": 12,
 						"rsl": "IQ+0"
-					}
-				},
-				{
-					"id": "pEPV4U2FE3kNaOWtm",
-					"source": {
-						"library": "richardwilkes/gcs_master_library",
-						"path": "Magic/Magic Spells.spl",
-						"id": "pBT6I3GoA3rF4AoMB"
-					},
-					"name": "Hawk Flight",
-					"reference": "M146",
-					"tags": [
-						"Movement"
-					],
-					"difficulty": "iq/vh",
-					"college": [
-						"Movement"
-					],
-					"power_source": "Arcane",
-					"spell_class": "Regular",
-					"casting_cost": "8",
-					"maintenance_cost": "4",
-					"casting_time": "3 sec",
-					"duration": "1 min",
-					"prereq_count": 3,
-					"prereqs": {
-						"type": "prereq_list",
-						"all": true,
-						"prereqs": [
-							{
-								"type": "spell_prereq",
-								"sub_type": "name",
-								"has": true,
-								"qualifier": {
-									"compare": "is",
-									"qualifier": "flight"
-								},
-								"quantity": {
-									"compare": "at_least",
-									"qualifier": 1
-								}
-							}
-						]
-					},
-					"points": 1,
-					"calc": {
-						"level": 11,
-						"rsl": "IQ-1"
 					}
 				},
 				{
@@ -3183,7 +3558,8 @@
 					"points": 1,
 					"calc": {
 						"level": 12,
-						"rsl": "IQ+0"
+						"rsl": "IQ+0",
+						"unsatisfied_reason": "Prerequisites have not been met:\n- Knows at least 5 spells whose college contains \"Body Control\""
 					}
 				},
 				{
@@ -3252,11 +3628,11 @@
 					"name": "Sense Emotion",
 					"reference": "M45",
 					"tags": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Regular",
@@ -3300,11 +3676,11 @@
 					"name": "Sense Foes",
 					"reference": "M44",
 					"tags": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"difficulty": "iq/h",
 					"college": [
-						"Communication \u0026 Empathy"
+						"Communication & Empathy"
 					],
 					"power_source": "Arcane",
 					"spell_class": "Info/Area",
@@ -3414,82 +3790,365 @@
 						"level": 12,
 						"rsl": "IQ+0"
 					}
-				},
+				}
+			]
+		},
+		{
+			"id": "Pa8m38HsCNFclEwsZ",
+			"name": "Staff of Defence",
+			"children": [
 				{
-					"id": "pl6JQe0csC7BaKipo",
+					"id": "pd3X0qerM4DTTUccl",
 					"source": {
 						"library": "richardwilkes/gcs_master_library",
 						"path": "Magic/Magic Spells.spl",
-						"id": "p1VQXxbWhD8bnPJ7Y"
+						"id": "pz-a8eHkuICvI8BLo"
 					},
-					"name": "Teleport",
-					"reference": "M147",
+					"name": "Armor",
+					"reference": "M167",
 					"tags": [
-						"Gate",
-						"Movement"
+						"Protection & Warning"
 					],
-					"difficulty": "iq/vh",
+					"difficulty": "iq/h",
 					"college": [
-						"Gate",
-						"Movement"
+						"Protection & Warning"
 					],
 					"power_source": "Arcane",
-					"spell_class": "Special",
-					"casting_cost": "Varies",
+					"spell_class": "Regular",
+					"casting_cost": "2 per DR",
+					"maintenance_cost": "Half",
+					"casting_time": "1 sec",
+					"duration": "1 min",
+					"prereq_count": 1,
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "equipped_equipment",
+								"name": {
+									"compare": "is",
+									"qualifier": "Staff of Defence"
+								}
+							}
+						]
+					},
+					"points": 12,
+					"calc": {
+						"level": 16,
+						"rsl": "IQ+4"
+					}
+				},
+				{
+					"id": "p2RiI8jrOcjb01EfB",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Magic/Magic Spells.spl",
+						"id": "pFQyada3rQucfguQQ"
+					},
+					"name": "Block",
+					"reference": "M166",
+					"tags": [
+						"Protection & Warning"
+					],
+					"difficulty": "iq/h",
+					"college": [
+						"Protection & Warning"
+					],
+					"power_source": "Arcane",
+					"spell_class": "Blocking",
+					"casting_cost": "1 per DB",
 					"maintenance_cost": "-",
 					"casting_time": "1 sec",
 					"duration": "Instant",
-					"prereq_count": 4,
 					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "equipped_equipment",
+								"name": {
+									"compare": "is",
+									"qualifier": "Staff of Defence"
+								}
+							}
+						]
+					},
+					"points": 12,
+					"calc": {
+						"level": 16,
+						"rsl": "IQ+4"
+					}
+				}
+			]
+		},
+		{
+			"id": "pett0Sl1fzDe1QTMb",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "p03sy00PGKLo6Ztl7"
+			},
+			"name": "Apportation",
+			"reference": "M142",
+			"tags": [
+				"Movement"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Movement"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Regular",
+			"resist": "Will",
+			"casting_cost": "Varies",
+			"casting_time": "1 sec",
+			"duration": "1 min",
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
 						"type": "prereq_list",
 						"all": false,
 						"prereqs": [
 							{
-								"type": "spell_prereq",
-								"sub_type": "name",
+								"type": "trait_prereq",
 								"has": true,
-								"qualifier": {
+								"name": {
 									"compare": "is",
-									"qualifier": "hawk flight"
+									"qualifier": "magery"
 								},
-								"quantity": {
+								"level": {
 									"compare": "at_least",
 									"qualifier": 1
+								},
+								"notes": {
+									"compare": "does_not_contain",
+									"qualifier": "one college"
 								}
 							},
 							{
-								"type": "prereq_list",
-								"all": true,
-								"prereqs": [
-									{
-										"type": "attribute_prereq",
-										"has": true,
-										"qualifier": {
-											"compare": "at_least",
-											"qualifier": 13
-										},
-										"which": "iq"
-									},
-									{
-										"type": "spell_prereq",
-										"sub_type": "college_count",
-										"has": true,
-										"quantity": {
-											"compare": "at_least",
-											"qualifier": 10
-										}
-									}
-								]
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 1
+								},
+								"notes": {
+									"compare": "contains",
+									"qualifier": "one college (movement)"
+								}
 							}
 						]
+					}
+				]
+			},
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "pM-u-Q8OpoKNtL1R6",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pyXk79vBSgSqWGi5i"
+			},
+			"name": "Charm",
+			"reference": "M139",
+			"tags": [
+				"Mind Control"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Mind Control"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Regular",
+			"resist": "Will",
+			"casting_cost": "6",
+			"maintenance_cost": "3",
+			"casting_time": "3 sec",
+			"duration": "1 min",
+			"prereq_count": 8,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "college",
+						"has": true,
+						"qualifier": {
+							"compare": "contains",
+							"qualifier": "Mind Control"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 7
+						}
 					},
-					"points": 1,
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "loyalty"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					},
+					{
+						"type": "prereq_list",
+						"all": false,
+						"prereqs": [
+							{
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 1
+								},
+								"notes": {
+									"compare": "does_not_contain",
+									"qualifier": "one college"
+								}
+							},
+							{
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 1
+								},
+								"notes": {
+									"compare": "contains",
+									"qualifier": "one college (mind control)"
+								}
+							}
+						]
+					}
+				]
+			},
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "ppFy5RHMN9on7oab6",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pyCYc1fejvKoKMMse"
+			},
+			"name": "Concussion",
+			"reference": "M26",
+			"tags": [
+				"Air",
+				"Sound"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Air",
+				"Sound"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Missile",
+			"casting_cost": "2-2xMagery",
+			"maintenance_cost": "-",
+			"casting_time": "1-3 sec",
+			"duration": "Instant",
+			"prereq_count": 5,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "shape air"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					},
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "thunderclap"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"weapons": [
+				{
+					"id": "WF9mtYUiXmDQjPmgG",
+					"sv": 1,
+					"damage": {
+						"type": "cr ex/2 points",
+						"base": "1d"
+					},
+					"accuracy": "1",
+					"range": "20/40",
+					"defaults": [
+						{
+							"type": "dx",
+							"modifier": -4
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Innate Attack"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Projectile"
+							}
+						}
+					],
 					"calc": {
-						"level": 11,
-						"rsl": "IQ-1"
+						"level": 13,
+						"damage": "1d cr ex/2 points"
 					}
 				}
-			]
+			],
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
 		},
 		{
 			"id": "pQeT7UuEa2j0FYjGB",
@@ -3501,11 +4160,11 @@
 			"name": "Light",
 			"reference": "M110",
 			"tags": [
-				"Light \u0026 Darkness"
+				"Light & Darkness"
 			],
 			"difficulty": "iq/h",
 			"college": [
-				"Light \u0026 Darkness"
+				"Light & Darkness"
 			],
 			"power_source": "Arcane",
 			"spell_class": "Regular",
@@ -3517,6 +4176,399 @@
 			"calc": {
 				"level": 12,
 				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "p4zOOeJ7bcwmK8NFA",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pY70taLLub6swp4iN"
+			},
+			"name": "Shocking Touch",
+			"reference": "M196",
+			"tags": [
+				"Air",
+				"Weather"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Air",
+				"Weather"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Melee",
+			"casting_cost": "1-3",
+			"maintenance_cost": "-",
+			"casting_time": "1 sec",
+			"duration": "Instant",
+			"prereq_count": 7,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "lightning"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"weapons": [
+				{
+					"id": "wADCBfN1ClK78fH1h",
+					"sv": 1,
+					"damage": {
+						"type": "cr +1d+1 burn/point",
+						"st": "thr",
+						"base": "-1"
+					},
+					"usage": "Punch",
+					"reach": "C",
+					"parry": "0",
+					"defaults": [
+						{
+							"type": "dx"
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Boxing"
+							}
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							}
+						}
+					],
+					"calc": {
+						"level": 11,
+						"damage": "1d-3 cr +1d+1 burn/point",
+						"parry": "9"
+					}
+				}
+			],
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "pBjZ1i6rd6kzaT90A",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pbzCizjnRKftpVpIJ"
+			},
+			"name": "Ward",
+			"reference": "M122",
+			"tags": [
+				"Meta"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Meta"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Blocking",
+			"resist": "Subject spell",
+			"casting_cost": "2 or 3",
+			"maintenance_cost": "-",
+			"casting_time": "1 sec",
+			"duration": "Instant",
+			"prereqs": {
+				"type": "prereq_list",
+				"all": false,
+				"prereqs": [
+					{
+						"type": "trait_prereq",
+						"has": true,
+						"name": {
+							"compare": "is",
+							"qualifier": "magery"
+						},
+						"level": {
+							"compare": "at_least",
+							"qualifier": 1
+						},
+						"notes": {
+							"compare": "does_not_contain",
+							"qualifier": "one college"
+						}
+					},
+					{
+						"type": "trait_prereq",
+						"has": true,
+						"name": {
+							"compare": "is",
+							"qualifier": "magery"
+						},
+						"level": {
+							"compare": "at_least",
+							"qualifier": 1
+						},
+						"notes": {
+							"compare": "contains",
+							"qualifier": "one college (meta)"
+						}
+					}
+				]
+			},
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "pChWQZzNWpcQ5IGZo",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pB4VGHusUdPcn7jkb"
+			},
+			"name": "Great Ward",
+			"reference": "M122",
+			"tags": [
+				"Meta"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Meta"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Blocking",
+			"resist": "Subject spell",
+			"casting_cost": "1/subject",
+			"maintenance_cost": "-",
+			"casting_time": "1 sec",
+			"duration": "Instant",
+			"prereq_count": 1,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "ward"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					},
+					{
+						"type": "prereq_list",
+						"all": false,
+						"prereqs": [
+							{
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 2
+								},
+								"notes": {
+									"compare": "does_not_contain",
+									"qualifier": "one college"
+								}
+							},
+							{
+								"type": "trait_prereq",
+								"has": true,
+								"name": {
+									"compare": "is",
+									"qualifier": "magery"
+								},
+								"level": {
+									"compare": "at_least",
+									"qualifier": 2
+								},
+								"notes": {
+									"compare": "contains",
+									"qualifier": "one college (meta)"
+								}
+							}
+						]
+					}
+				]
+			},
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "pEY3as-rlDrG4lgU7",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pNijWMuu56ulOOO8G"
+			},
+			"name": "Total Paralysis",
+			"reference": "M40",
+			"tags": [
+				"Body Control"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Body Control"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Melee",
+			"resist": "HT",
+			"casting_cost": "5",
+			"maintenance_cost": "-",
+			"casting_time": "1 sec",
+			"duration": "1 min",
+			"prereq_count": 6,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "paralyze limb"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"weapons": [
+				{
+					"id": "w707HBm8MpwdxL5VP",
+					"sv": 1,
+					"damage": {
+						"type": "cr + Paralysis",
+						"st": "thr",
+						"base": "-1"
+					},
+					"usage": "Punch",
+					"reach": "C",
+					"parry": "0",
+					"defaults": [
+						{
+							"type": "dx"
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Boxing"
+							}
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Brawling"
+							}
+						},
+						{
+							"type": "skill",
+							"name": {
+								"compare": "is",
+								"qualifier": "Karate"
+							}
+						}
+					],
+					"calc": {
+						"level": 11,
+						"damage": "1d-3 cr + Paralysis",
+						"parry": "9"
+					}
+				}
+			],
+			"points": 1,
+			"calc": {
+				"level": 12,
+				"rsl": "IQ+0"
+			}
+		},
+		{
+			"id": "pcCLK6DjS6O6H009j",
+			"source": {
+				"library": "richardwilkes/gcs_master_library",
+				"path": "Magic/Magic Spells.spl",
+				"id": "pSzV0DNkWX5iPOM_H"
+			},
+			"name": "Blink",
+			"reference": "M148",
+			"tags": [
+				"Gate",
+				"Movement"
+			],
+			"difficulty": "iq/h",
+			"college": [
+				"Gate",
+				"Movement"
+			],
+			"power_source": "Arcane",
+			"spell_class": "Blocking",
+			"casting_cost": "2",
+			"maintenance_cost": "-",
+			"casting_time": "1 sec",
+			"duration": "Instant",
+			"prereq_count": 5,
+			"prereqs": {
+				"type": "prereq_list",
+				"all": true,
+				"prereqs": [
+					{
+						"type": "spell_prereq",
+						"sub_type": "name",
+						"has": true,
+						"qualifier": {
+							"compare": "is",
+							"qualifier": "teleport"
+						},
+						"quantity": {
+							"compare": "at_least",
+							"qualifier": 1
+						}
+					}
+				]
+			},
+			"points": 2,
+			"calc": {
+				"level": 13,
+				"rsl": "IQ+1"
 			}
 		},
 		{
@@ -3634,8 +4686,14 @@
 						},
 						{
 							"type": "skill",
-							"name": "Innate Attack",
-							"specialization": "Projectile"
+							"name": {
+								"compare": "is",
+								"qualifier": "Innate Attack"
+							},
+							"specialization": {
+								"compare": "is",
+								"qualifier": "Projectile"
+							}
 						}
 					],
 					"calc": {
@@ -3648,266 +4706,6 @@
 			"calc": {
 				"level": 13,
 				"rsl": "IQ+1"
-			}
-		},
-		{
-			"id": "p4zOOeJ7bcwmK8NFA",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pY70taLLub6swp4iN"
-			},
-			"name": "Shocking Touch",
-			"reference": "M196",
-			"tags": [
-				"Air",
-				"Weather"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Air",
-				"Weather"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Melee",
-			"casting_cost": "1-3",
-			"maintenance_cost": "-",
-			"casting_time": "1 sec",
-			"duration": "Instant",
-			"prereq_count": 7,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "lightning"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					}
-				]
-			},
-			"weapons": [
-				{
-					"id": "wADCBfN1ClK78fH1h",
-					"sv": 1,
-					"damage": {
-						"type": "cr +1d+1 burn/point",
-						"st": "thr",
-						"base": "-1"
-					},
-					"usage": "Punch",
-					"reach": "C",
-					"parry": "0",
-					"defaults": [
-						{
-							"type": "dx"
-						},
-						{
-							"type": "skill",
-							"name": "Brawling"
-						},
-						{
-							"type": "skill",
-							"name": "Boxing"
-						},
-						{
-							"type": "skill",
-							"name": "Karate"
-						}
-					],
-					"calc": {
-						"level": 11,
-						"damage": "1d-3 cr +1d+1 burn/point",
-						"parry": "9"
-					}
-				}
-			],
-			"points": 1,
-			"calc": {
-				"level": 12,
-				"rsl": "IQ+0"
-			}
-		},
-		{
-			"id": "Pa8m38HsCNFclEwsZ",
-			"name": "Staff of Defence",
-			"children": [
-				{
-					"id": "pd3X0qerM4DTTUccl",
-					"source": {
-						"library": "richardwilkes/gcs_master_library",
-						"path": "Magic/Magic Spells.spl",
-						"id": "pz-a8eHkuICvI8BLo"
-					},
-					"name": "Armor",
-					"reference": "M167",
-					"tags": [
-						"Protection \u0026 Warning"
-					],
-					"difficulty": "iq/h",
-					"college": [
-						"Protection \u0026 Warning"
-					],
-					"power_source": "Arcane",
-					"spell_class": "Regular",
-					"casting_cost": "2 per DR",
-					"maintenance_cost": "Half",
-					"casting_time": "1 sec",
-					"duration": "1 min",
-					"prereq_count": 1,
-					"prereqs": {
-						"type": "prereq_list",
-						"all": true,
-						"prereqs": [
-							{
-								"type": "equipped_equipment",
-								"name": {
-									"compare": "is",
-									"qualifier": "Staff of Defence"
-								}
-							}
-						]
-					},
-					"points": 12,
-					"calc": {
-						"level": 16,
-						"rsl": "IQ+4"
-					}
-				},
-				{
-					"id": "p2RiI8jrOcjb01EfB",
-					"source": {
-						"library": "richardwilkes/gcs_master_library",
-						"path": "Magic/Magic Spells.spl",
-						"id": "pFQyada3rQucfguQQ"
-					},
-					"name": "Block",
-					"reference": "M166",
-					"tags": [
-						"Protection \u0026 Warning"
-					],
-					"difficulty": "iq/h",
-					"college": [
-						"Protection \u0026 Warning"
-					],
-					"power_source": "Arcane",
-					"spell_class": "Blocking",
-					"casting_cost": "1 per DB",
-					"maintenance_cost": "-",
-					"casting_time": "1 sec",
-					"duration": "Instant",
-					"prereqs": {
-						"type": "prereq_list",
-						"all": true,
-						"prereqs": [
-							{
-								"type": "equipped_equipment",
-								"name": {
-									"compare": "is",
-									"qualifier": "Staff of Defence"
-								}
-							}
-						]
-					},
-					"points": 12,
-					"calc": {
-						"level": 16,
-						"rsl": "IQ+4"
-					}
-				}
-			]
-		},
-		{
-			"id": "pEY3as-rlDrG4lgU7",
-			"source": {
-				"library": "richardwilkes/gcs_master_library",
-				"path": "Magic/Magic Spells.spl",
-				"id": "pNijWMuu56ulOOO8G"
-			},
-			"name": "Total Paralysis",
-			"reference": "M40",
-			"tags": [
-				"Body Control"
-			],
-			"difficulty": "iq/h",
-			"college": [
-				"Body Control"
-			],
-			"power_source": "Arcane",
-			"spell_class": "Melee",
-			"resist": "HT",
-			"casting_cost": "5",
-			"maintenance_cost": "-",
-			"casting_time": "1 sec",
-			"duration": "1 min",
-			"prereq_count": 6,
-			"prereqs": {
-				"type": "prereq_list",
-				"all": true,
-				"prereqs": [
-					{
-						"type": "spell_prereq",
-						"sub_type": "name",
-						"has": true,
-						"qualifier": {
-							"compare": "is",
-							"qualifier": "paralyze limb"
-						},
-						"quantity": {
-							"compare": "at_least",
-							"qualifier": 1
-						}
-					}
-				]
-			},
-			"weapons": [
-				{
-					"id": "w707HBm8MpwdxL5VP",
-					"sv": 1,
-					"damage": {
-						"type": "cr + Paralysis",
-						"st": "thr",
-						"base": "-1"
-					},
-					"usage": "Punch",
-					"reach": "C",
-					"parry": "0",
-					"defaults": [
-						{
-							"type": "dx"
-						},
-						{
-							"type": "skill",
-							"name": "Boxing"
-						},
-						{
-							"type": "skill",
-							"name": "Brawling"
-						},
-						{
-							"type": "skill",
-							"name": "Karate"
-						}
-					],
-					"calc": {
-						"level": 11,
-						"damage": "1d-3 cr + Paralysis",
-						"parry": "9"
-					}
-				}
-			],
-			"points": 1,
-			"calc": {
-				"level": 12,
-				"rsl": "IQ+0"
 			}
 		}
 	],
@@ -3947,16 +4745,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Staff"
+							"name": {
+								"compare": "is",
+								"qualifier": "Staff"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Polearm",
+							"name": {
+								"compare": "is",
+								"qualifier": "Polearm"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Spear",
+							"name": {
+								"compare": "is",
+								"qualifier": "Spear"
+							},
 							"modifier": -2
 						}
 					],
@@ -3985,16 +4792,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Staff"
+							"name": {
+								"compare": "is",
+								"qualifier": "Staff"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Polearm",
+							"name": {
+								"compare": "is",
+								"qualifier": "Polearm"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Spear",
+							"name": {
+								"compare": "is",
+								"qualifier": "Spear"
+							},
 							"modifier": -2
 						}
 					],
@@ -4102,16 +4918,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Staff"
+							"name": {
+								"compare": "is",
+								"qualifier": "Staff"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Polearm",
+							"name": {
+								"compare": "is",
+								"qualifier": "Polearm"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Spear",
+							"name": {
+								"compare": "is",
+								"qualifier": "Spear"
+							},
 							"modifier": -2
 						}
 					],
@@ -4140,16 +4965,25 @@
 						},
 						{
 							"type": "skill",
-							"name": "Staff"
+							"name": {
+								"compare": "is",
+								"qualifier": "Staff"
+							}
 						},
 						{
 							"type": "skill",
-							"name": "Polearm",
+							"name": {
+								"compare": "is",
+								"qualifier": "Polearm"
+							},
 							"modifier": -4
 						},
 						{
 							"type": "skill",
-							"name": "Spear",
+							"name": {
+								"compare": "is",
+								"qualifier": "Spear"
+							},
 							"modifier": -2
 						}
 					],
@@ -4207,7 +5041,7 @@
 		}
 	],
 	"created_date": "2026-03-21T15:57:49Z",
-	"modified_date": "2026-06-26T19:02:29+01:00",
+	"modified_date": "2026-12-03T21:52:38Z",
 	"calc": {
 		"swing": "1d-1",
 		"thrust": "1d-2",
